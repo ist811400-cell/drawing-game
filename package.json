@@ -1,0 +1,22 @@
+{
+  "name": "classroom-drawing-game",
+  "version": "1.0.0",
+  "description": "크롬북으로 함께 하는 이어 그리기 (Node.js + Socket.IO)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

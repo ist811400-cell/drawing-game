@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이어 그리기 선생님 화면</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="teacher">
+  <main id="loginView" class="center hidden">
+    <form id="loginForm" class="sheet taped">
+      <h1>이어 그리기 선생님 화면</h1>
+      <label for="pinInput">선생님 비밀번호</label>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" required>
+      <button class="btn main" type="submit">방 만들기</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="hostView" class="host hidden">
+    <header class="host-top">
+      <div>방 코드 <b id="code" class="code"></b></div>
+      <div id="link" class="link"></div>
+      <button id="boardBtn" class="btn" type="button">전자칠판 화면 열기</button>
+    </header>
+
+    <section class="panel control">
+      <ol id="flow" class="flow"></ol>
+      <div class="control-text">
+        <h1 id="phaseTitle"></h1>
+        <p id="phaseHint"></p>
+      </div>
+      <span id="clock" class="clock" data-clock></span>
+      <div id="actions" class="row"></div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+
+    <section id="setup" class="panel row">
+      <label>모둠 수 <input id="groups" type="number" min="1" max="10"></label>
+      <label>한 차례 시간(초) <input id="secs" type="number" min="15" max="180" step="5"></label>
+      <button id="shuffleBtn" class="btn" type="button">모둠 골고루 섞기</button>
+      <span id="estimate" class="quiet"></span>
+    </section>
+
+    <section id="artPanel" class="panel hidden">
+      <h2>지금 그림</h2>
+      <p class="quiet">'숨기기'를 누른 그림은 전자칠판과 투표에 나오지 않아요. 이 화면은 학생에게 보이지 않게 해 주세요.</p>
+      <div id="art" class="wall small"></div>
+    </section>
+
+    <section class="panel">
+      <h2>학생 <span id="count"></span></h2>
+      <p class="quiet">종이는 이름이 적힌 순서대로 넘어가고, 마지막 사람 다음은 첫 사람이에요.</p>
+      <div id="roster" class="roster"></div>
+    </section>
+  </main>
+  <div id="print" class="print"></div>
+  <div id="offline" class="offline hidden" role="alert">연결이 끊겼어요. 다시 연결하는 중이에요.</div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이어 그리기 전자칠판</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="board">
+  <main id="lobby" class="b-lobby hidden">
+    <div class="sheet taped">
+      <p id="url" class="b-url"></p>
+      <img id="qr" alt="접속 QR 코드" class="hidden">
+      <p>방 코드</p>
+      <div id="code" class="code"></div>
+    </div>
+    <div>
+      <h1>이어 그리기</h1>
+      <div id="teams" class="b-teams"></div>
+    </div>
+  </main>
+
+  <main id="stage" class="b-stage hidden">
+    <h1 id="stageTitle"></h1>
+    <div id="stageClock" class="b-clock" data-clock></div>
+    <p id="stageText"></p>
+    <ol id="steps" class="steps"></ol>
+  </main>
+
+  <main id="show" class="b-show hidden">
+    <header class="row between">
+      <h1 id="showTitle"></h1>
+      <div class="row">
+        <button id="oneBtn" class="btn" type="button">한 장씩 보기</button>
+        <button id="goBtn" class="btn main" type="button"></button>
+        <button id="newBtn" class="btn" type="button">새 판</button>
+      </div>
+    </header>
+    <div id="wall" class="wall"></div>
+  </main>
+
+  <section id="spot" class="spot hidden" aria-label="크게 보기">
+    <canvas id="spotCanvas" class="paper"></canvas>
+    <div class="spot-side">
+      <h2 id="spotTitle"></h2>
+      <p id="spotOwner"></p>
+      <p id="spotStory"></p>
+      <ul id="spotWho" class="who"></ul>
+      <div class="row">
+        <button id="prevBtn" class="btn" type="button">이전</button>
+        <button id="againBtn" class="btn" type="button">다시 보기</button>
+        <button id="nextBtn" class="btn" type="button">다음</button>
+        <button id="closeBtn" class="btn main" type="button">전시회로 돌아가기</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="offline" class="offline hidden" role="alert">연결이 끊겼어요. 다시 연결하는 중이에요.</div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/board.js"></script>
+</body>
+</html>

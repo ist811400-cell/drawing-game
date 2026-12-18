@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이어 그리기</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="student">
+  <main id="joinView" class="center hidden">
+    <form id="joinForm" class="sheet taped" autocomplete="off">
+      <h1>이어 그리기</h1>
+      <label for="codeInput">방 코드</label>
+      <input id="codeInput" inputmode="numeric" maxlength="4" placeholder="전자칠판에 나온 숫자 4개" required>
+      <label for="nameInput">이름</label>
+      <input id="nameInput" maxlength="8" required>
+      <button class="btn main" type="submit">들어가기</button>
+      <p id="joinError" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="lobbyView" class="center hidden">
+    <section class="sheet taped">
+      <h1><span id="lobbyName"></span>, 모둠을 고르세요</h1>
+      <div id="groupPick" class="group-pick" role="group" aria-label="모둠 고르기"></div>
+      <p>종이가 넘어가는 순서<br><b id="mates"></b></p>
+      <p class="quiet">선생님이 시작하면 종이가 한 장씩 나와요.</p>
+    </section>
+  </main>
+
+  <main id="drawView" class="desk hidden">
+    <header class="desk-top">
+      <div>
+        <b id="drawTitle"></b>
+        <span id="drawHint"></span>
+      </div>
+      <span id="drawClock" class="clock" data-clock></span>
+    </header>
+    <div id="tools" class="tools">
+      <div id="colors" class="colors" role="radiogroup" aria-label="색"></div>
+      <div id="pens" class="pens" role="radiogroup" aria-label="굵기"></div>
+      <button id="eraserBtn" class="tool" type="button" aria-pressed="false">지우개</button>
+      <button id="undoBtn" class="tool" type="button" title="Ctrl+Z">한 번 취소</button>
+      <button id="clearBtn" class="tool" type="button">내 것 지우기</button>
+    </div>
+    <div class="paper-area">
+      <canvas id="canvas" class="paper" aria-label="그림 종이"></canvas>
+      <div id="cover" class="cover hidden" role="status"></div>
+    </div>
+  </main>
+
+  <main id="titleView" class="center hidden">
+    <section class="sheet wide">
+      <header class="row between"><h1>내 종이가 돌아왔어요</h1><span class="clock" data-clock></span></header>
+      <div class="title-cols">
+        <canvas id="titleCanvas" class="paper"></canvas>
+        <form id="titleForm" autocomplete="off">
+          <label for="titleInput">제목</label>
+          <input id="titleInput" maxlength="20" placeholder="예: 달나라로 이사 간 토끼" required>
+          <label for="storyInput">한 줄 이야기 (안 써도 돼요)</label>
+          <textarea id="storyInput" maxlength="60" rows="3"></textarea>
+          <button class="btn main" type="submit">제목 붙이기</button>
+          <p id="titleSaved" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <main id="voteView" class="vote hidden">
+    <h1>마음에 드는 그림에 투표하세요</h1>
+    <p class="quiet">상마다 한 표씩 있어요. 내 종이는 빠져 있고, 끝나기 전에는 바꿀 수 있어요.</p>
+    <div id="voteGrid" class="wall"></div>
+  </main>
+
+  <main id="waitView" class="center hidden">
+    <section class="sheet taped">
+      <h1 id="waitTitle"></h1>
+      <p id="waitText"></p>
+      <canvas id="waitCanvas" class="paper"></canvas>
+      <p id="waitCaption" class="caption"></p>
+    </section>
+  </main>
+
+  <div id="offline" class="offline hidden" role="alert">연결이 끊겼어요. 다시 연결하는 중이에요.</div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/erase.js"></script>
+  <script src="/student.js"></script>
+</body>
+</html>
